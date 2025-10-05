@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rural Digital Banking - Secure Demo</title>
+  <link rel="stylesheet" href="/app/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Cybersecure Rural Banking (Prototype)</h1>
+    <div class="device">Device ID: <code id="deviceId">loading…</code></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1) Register Device</h2>
+      <div class="row">
+        <label>User ID</label>
+        <input id="userId" placeholder="e.g. 98XXXX1234" />
+      </div>
+      <button id="registerBtn">Register Device</button>
+      <div id="registerStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>2) Scan/Paste UPI QR and Pay</h2>
+
+      <div class="scanner">
+        <video id="video" playsinline></video>
+        <div class="scanner-controls">
+          <button id="startScanBtn">Start Camera Scan</button>
+          <button id="stopScanBtn" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Or Upload QR Image</label>
+        <input type="file" id="fileInput" accept="image/*" />
+      </div>
+
+      <div class="row">
+        <label>Or Paste QR/UPI String</label>
+        <textarea id="qrText" rows="3" placeholder="upi://pay?pa=merchant@upi&pn=ABC%20Store&am=1&cu=INR&tn=Tea"></textarea>
+      </div>
+
+      <button id="payBtn">Verify & Pay</button>
+      <div id="payResult" class="status"></div>
+    </section>
+
+    <section class="card danger">
+      <h2>3) Panic Button</h2>
+      <p>If you suspect fraud, block your account immediately.</p>
+      <button id="panicBtn" class="panic">Trigger Panic (Block Account)</button>
+      <div id="panicResult" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Account Status</h2>
+      <button id="refreshStatusBtn">Refresh</button>
+      <pre id="accountStatus"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <small>Demo for SIH 2025 • Device-bounded verification • Heuristic QR risk checks • Panic lock</small>
+  </footer>
+
+  <script src="/app/app.js" type="module"></script>
+</body>
+</html>
